@@ -1,0 +1,1339 @@
+# MediGraph AI — Full Enterprise Architecture & Technical Design Document
+
+# Project Title
+
+# **MediGraph AI**
+
+### *Agentic Healthcare Intelligence & Insurance Validation Platform*
+
+---
+
+# 1. Project Description
+
+MediGraph AI is a multi-agent healthcare intelligence platform built using LangChain and LangGraph that combines conversational medical assistance, diagnosis support, document intelligence, insurance claim validation, workflow tracing, human-in-the-loop verification, and persistent patient memory into a unified workflow-driven enterprise AI system.
+
+The platform enables users to:
+
+* ask general health questions,
+* discuss symptoms conversationally,
+* upload prescriptions/reports,
+* retrieve historical medical context,
+* receive diagnosis support,
+* validate insurance claims,
+* track workflow execution status in real time,
+* maintain complete conversational history,
+* and process medical documents through a shared OCR and document intelligence pipeline.
+
+The system uses:
+
+* multi-agent orchestration,
+* conversational memory,
+* workflow tracing,
+* hybrid RAG retrieval,
+* confidence scoring across multiple LLMs,
+* doctor approval workflows,
+* fraud detection,
+* dynamic routing pipelines,
+* and state-aware LangGraph execution.
+
+---
+
+# 2. Core Goals of the Project
+
+The project is designed to demonstrate:
+
+* Prompt Engineering
+* Multi-Agent Systems
+* LangGraph Workflow Orchestration
+* Conversational RAG
+* Human-in-the-loop AI
+* OCR Pipelines
+* Dynamic Routing
+* Hybrid Retrieval
+* Confidence Scoring
+* Metadata Enrichment
+* Persistent Memory
+* Insurance Validation
+* Explainable AI
+* Streaming Responses
+* Workflow Logging
+* Workflow Tracing
+* Multi-LLM Verification
+* Session Management
+* Message-to-message Context Handling
+* State Tracking
+
+---
+
+# 3. Technology Stack
+
+| Component       | Technology                                                              |
+| --------------- | ----------------------------------------------------------------------- |
+| Backend API     | [FastAPI](https://fastapi.tiangolo.com?utm_source=chatgpt.com)          |
+| Agent Framework | [LangChain](https://www.langchain.com?utm_source=chatgpt.com)           |
+| Workflow Engine | [LangGraph](https://www.langchain.com/langgraph?utm_source=chatgpt.com) |
+| Database        | SQLite                                                                  |
+| Vector Database | [ChromaDB](https://www.trychroma.com?utm_source=chatgpt.com)            |
+| LLM Provider 1  | [Groq](https://groq.com?utm_source=chatgpt.com)                         |
+| LLM Provider 2  | [Cohere](https://cohere.com?utm_source=chatgpt.com)                     |
+| OCR             | Tesseract OCR                                                           |
+| PDF Parsing     | PyMuPDF                                                                 |
+| Embeddings      | BAAI/bge-small-en                                                       |
+| Frontend        | Next.js                                                                 |
+| Authentication  | JWT                                                                     |
+| File Storage    | Local / S3                                                              |
+| Logging         | LangSmith / Custom Logger                                               |
+| Streaming       | WebSockets / SSE                                                        |
+| State Tracking  | LangGraph State Manager                                                 |
+
+---
+
+# 4. High-Level Architecture
+
+```text id="0d2wma"
+Frontend (Next.js)
+    ↓
+FastAPI Backend
+    ↓
+LangGraph Orchestrator
+    ↓
+Multi-Agent System
+    ↓
+Shared Document Intelligence Pipeline
+    ↓
+Tracing & Workflow State Layer
+    ↓
+Databases + Vector Stores
+    ↓
+Groq + Cohere LLMs
+```
+
+---
+
+# 5. NEW ENTERPRISE FEATURE — WORKFLOW TRACE SYSTEM
+
+This is a MAJOR enterprise feature.
+
+Every chat/workflow execution will generate:
+
+* trace IDs
+* workflow states
+* execution logs
+* agent execution history
+* timing information
+* confidence scores
+* routing decisions
+
+---
+
+# Why Important?
+
+This allows:
+
+* real-time workflow monitoring
+* debugging
+* explainable AI
+* workflow replay
+* audit trails
+* status dashboard
+* chat history reconstruction
+
+---
+
+# Example Status Window
+
+```text id="t56yha"
+Chat ID: CH_1023
+
+Current Status:
+✔ Memory Retrieved
+✔ Patient History Retrieved
+✔ OCR Completed
+✔ Diagnosis Generated
+✔ Confidence Score Calculated
+⏳ Waiting For Doctor Verification
+```
+
+---
+
+# 6. CONVERSATION MEMORY & CONTEXT SYSTEM
+
+The system now maintains:
+
+---
+
+# A. Full Chat History
+
+Stores:
+
+* all user messages
+* all AI responses
+* uploaded documents
+* workflow decisions
+
+---
+
+# B. Message-to-Message Context
+
+Every new message:
+
+* retrieves previous conversation state
+* retrieves recent context
+* retrieves semantic history
+
+Example:
+
+```text id="d5yt3r"
+User:
+"I have fever"
+
+Later:
+"It became worse today"
+
+AI understands:
+"It" = fever
+```
+
+---
+
+# C. Session Memory
+
+Tracks:
+
+* active workflow state
+* current diagnosis context
+* active insurance claim
+* uploaded report references
+
+---
+
+# D. Semantic Memory
+
+Embeddings stored in:
+
+### [ChromaDB](https://www.trychroma.com?utm_source=chatgpt.com)
+
+Used for:
+
+* recurring illnesses
+* long-term context
+* retrieval augmentation
+
+---
+
+# 7. SHARED DOCUMENT INTELLIGENCE PIPELINE
+
+This is NOT a separate workflow.
+
+It is:
+
+# a reusable shared processing chain
+
+used by:
+
+* medical chat
+* insurance claims
+* doctor validation
+
+---
+
+# Shared Document Pipeline Flow
+
+```text id="c0xah7"
+Document Upload
+    ↓
+Document Parser Agent
+    ↓
+OCR Agent
+    ↓
+Document Classifier Agent
+    ↓
+Medical Entity Extraction Agent
+    ↓
+Metadata Enrichment Agent
+    ↓
+Validation & Normalization Agent
+    ↓
+Dynamic Routing Agent
+    ↓
+Return To Calling Workflow
+```
+
+---
+
+# 8. MEDICAL CHAT WORKFLOW
+
+The medical workflow contains:
+
+## 1. General Health Query Flow
+
+## 2. Prescription Query Flow
+
+## 3. Medical Report Diagnosis Flow
+
+---
+
+# FLOW 1 — General Health Query Flow
+
+Example:
+
+> “I am feeling feverish”
+
+> “I have headache and body pain”
+
+> “I have mild chest pain”
+
+This flow works WITHOUT document upload.
+
+---
+
+# Flow
+
+```text id="n6q6p0"
+Medical Chat
+    ↓
+Create Trace ID
+    ↓
+Conversation Memory Agent
+    ↓
+Patient History Retrieval Agent
+    ↓
+Symptom Analysis Agent
+    ↓
+Diagnosis Support Agent
+    ↓
+Medical Knowledge Retrieval Agent (RAG)
+    ↓
+Confidence Score Generator
+```
+
+---
+
+# Confidence Score Generator
+
+This agent:
+
+* sends diagnosis summary to:
+
+  * Groq LLM
+  * Cohere LLM
+
+Then:
+
+* compares outputs
+* calculates confidence score
+* checks agreement %
+
+---
+
+# Decision Logic
+
+---
+
+## CASE 1 — Emergency
+
+```text id="1l7xx5"
+IF emergency detected:
+    ↓
+Emergency Detection Agent
+    ↓
+Immediate safety guidance
+    ↓
+Recommend hospital/doctor
+    ↓
+Trace Update
+    ↓
+Workflow Logs
+```
+
+---
+
+## CASE 2 — Low Confidence / Ambiguous Diagnosis
+
+```text id="jlwm1j"
+IF confidence difference <= 5-10%
+    ↓
+Human Verification Agent
+    ↓
+Doctor Approval
+    ↓
+Trace Update
+    ↓
+Summarization Agent
+    ↓
+Report Generation Agent
+    ↓
+Workflow Logs
+```
+
+---
+
+## CASE 3 — General Mild Condition
+
+```text id="n1s5s0"
+IF confidence high:
+    ↓
+Prescription Recommendation Agent
+    ↓
+Drug Interaction Agent
+    ↓
+Guardrails Agent
+    ↓
+Trace Update
+    ↓
+Summarization Agent
+    ↓
+Report Generation Agent
+    ↓
+Workflow Logs
+    ↓
+Streaming Response
+```
+
+---
+
+# FLOW 2 — Prescription Question Flow
+
+Example:
+
+> “Can you explain this prescription?”
+
+(upload prescription)
+
+---
+
+# Flow
+
+```text id="5h2ngc"
+Medical Chat
+    ↓
+Create Trace ID
+    ↓
+Conversation Memory Agent
+
+    ↓
+
+PARALLEL EXECUTION
+    ├── Patient History Retrieval Agent
+    └── Shared Document Intelligence Pipeline
+                ↓
+        Prescription Extraction
+
+    ↓
+Outputs Combined
+    ↓
+Symptom Analysis Agent
+    ↓
+Diagnosis Support Agent
+    ↓
+Prescription Recommendation Agent
+    ↓
+Drug Interaction Agent
+    ↓
+Guardrails Agent
+    ↓
+Trace Update
+    ↓
+Summarization Agent
+    ↓
+Report Generation Agent
+    ↓
+Workflow Logging Agent
+    ↓
+Streaming Response
+```
+
+---
+
+# FLOW 3 — Medical Report Diagnosis Flow
+
+Example:
+
+> Upload blood report + “What does this indicate?”
+
+---
+
+# Flow
+
+```text id="e7gv0t"
+Medical Chat
+    ↓
+Create Trace ID
+    ↓
+Conversation Memory Agent
+
+    ↓
+
+PARALLEL EXECUTION
+    ├── Patient History Retrieval Agent
+    └── Shared Document Intelligence Pipeline
+                ↓
+        Medical Report Extraction
+
+    ↓
+Outputs Combined
+    ↓
+Symptom Analysis Agent
+    ↓
+Diagnosis Support Agent
+    ↓
+Medical Knowledge Retrieval Agent
+    ↓
+Confidence Score Generator
+```
+
+---
+
+# Decision Logic
+
+---
+
+## CASE 1 — Emergency
+
+```text id="e5o8ik"
+IF emergency detected:
+    ↓
+Emergency Detection Agent
+    ↓
+Emergency survival guidance
+    ↓
+Suggest hospital immediately
+    ↓
+Trace Update
+```
+
+---
+
+## CASE 2 — Low Confidence
+
+```text id="yt80b3"
+IF confidence difference <= 5-10%
+    ↓
+Human Verification Agent
+    ↓
+Doctor Review
+    ↓
+Trace Update
+    ↓
+Summarization Agent
+```
+
+---
+
+## CASE 3 — High Confidence
+
+```text id="jlwm6y"
+IF confidence high:
+    ↓
+Prescription Recommendation Agent
+    ↓
+Drug Interaction Agent
+    ↓
+Guardrails Agent
+    ↓
+Trace Update
+    ↓
+Summarization Agent
+    ↓
+Report Generation Agent
+    ↓
+Workflow Logs
+```
+
+---
+
+# 9. INSURANCE CLAIM WORKFLOW
+
+At Router Agent:
+
+* Medical Chat
+* Insurance Claim Chat
+
+are separated.
+
+---
+
+# Insurance Claim Flow
+
+```text id="xymc9g"
+Insurance Claim Chat
+    ↓
+Create Trace ID
+    ↓
+Claims Parser Agent
+
+PARALLEL EXECUTION
+    ├── Claims Parser Agent
+    └── Shared Document Intelligence Pipeline
+                ↓
+        Bill / Report Extraction
+                ↓
+Dynamic Routing
+                ↓
+Outputs Combined
+
+    ↓
+Insurance Policy Retrieval Agent (RAG)
+    ↓
+Claims Validation Agent
+    ↓
+Fraud Detection Agent
+    ↓
+Relevancy Score Generator
+```
+
+---
+
+# Relevancy Score Generator
+
+This:
+
+* sends claim summary to:
+
+  * Groq
+  * Cohere
+
+Then:
+
+* compares claim reasoning
+* generates agreement score
+
+---
+
+# Decision Logic
+
+---
+
+## CASE 1 — Low Relevancy
+
+```text id="vnhj0o"
+Low Confidence
+    ↓
+Human Verification Agent
+    ↓
+Manual Approval
+    ↓
+Trace Update
+    ↓
+Summarization Agent
+```
+
+---
+
+## CASE 2 — High Relevancy
+
+```text id="9x0rsi"
+High Confidence
+    ↓
+Trace Update
+    ↓
+Summarization Agent
+    ↓
+Report Generation Agent
+    ↓
+Workflow Logs
+```
+
+---
+
+# 10. AGENT LIST
+
+# Core Routing Agents
+
+---
+
+## 1. Router Agent
+
+Routes:
+
+* medical chat
+* insurance claims
+* emergency flow
+
+---
+
+# Memory & Retrieval
+
+---
+
+## 2. Conversation Memory Agent
+
+Maintains:
+
+* chat memory
+* session memory
+* semantic memory
+* message-to-message context
+
+---
+
+## 3. Patient History Retrieval Agent
+
+Retrieves:
+
+* diseases
+* allergies
+* prescriptions
+* surgeries
+
+from SQLite + ChromaDB.
+
+---
+
+# Shared Document Intelligence Pipeline
+
+---
+
+## 4. Document Parser Agent
+
+Handles uploaded files.
+
+---
+
+## 5. OCR Agent
+
+Extracts raw text.
+
+---
+
+## 6. Document Classifier Agent
+
+Classifies:
+
+* prescription
+* report
+* bill
+* policy
+* discharge summary
+
+---
+
+## 7. Medical Entity Extraction Agent
+
+Extracts:
+
+* diseases
+* medicines
+* dosages
+* values
+
+---
+
+## 8. Metadata Enrichment Agent
+
+Adds:
+
+* workflow source
+* hospital
+* timestamps
+* patient metadata
+
+---
+
+## 9. Validation & Normalization Agent
+
+VERY IMPORTANT.
+
+### Responsibility
+
+Standardizes medical terminology.
+
+### Example
+
+```text id="5is0qr"
+Sugar
+High Sugar
+Diabetes
+Type 2 Diabetes
+```
+
+ALL normalize into:
+
+```text id="1fuz7n"
+Diabetes
+```
+
+---
+
+# Why Important?
+
+Ensures:
+
+* clean database
+* consistent retrieval
+* accurate embeddings
+* better RAG quality
+
+---
+
+## 10. Dynamic Routing Agent
+
+Routes processed document data back to:
+
+* medical workflow
+* insurance workflow
+* doctor workflow
+
+---
+
+# Medical Agents
+
+---
+
+## 11. Symptom Analysis Agent
+
+Analyzes:
+
+* symptoms
+* severity
+* recurring patterns
+
+---
+
+## 12. Diagnosis Support Agent
+
+Generates:
+
+* probable conditions
+* differential diagnosis
+* next-step suggestions
+
+---
+
+## 13. Medical Knowledge Retrieval Agent
+
+Medical RAG retrieval from ChromaDB.
+
+---
+
+## 14. Prescription Recommendation Agent
+
+Suggests:
+
+* medicine guidance
+* precautions
+* lifestyle changes
+
+---
+
+## 15. Drug Interaction Agent
+
+Checks:
+
+* unsafe medicine combinations
+* allergy conflicts
+* overdose risks
+
+---
+
+## 16. Emergency Detection Agent
+
+Detects:
+
+* stroke
+* heart attack
+* severe infection
+* respiratory distress
+
+---
+
+## 17. Confidence Score Generator
+
+Uses:
+
+* Groq
+* Cohere
+
+to compare diagnosis outputs.
+
+---
+
+## 18. Guardrails Agent
+
+Blocks:
+
+* unsafe recommendations
+* hallucinations
+* unsupported diagnosis
+
+---
+
+# Insurance Agents
+
+---
+
+## 19. Claims Parser Agent
+
+Parses insurance claim intent.
+
+---
+
+## 20. Insurance Policy Retrieval Agent
+
+RAG over policies in ChromaDB.
+
+---
+
+## 21. Claims Validation Agent
+
+Validates claims.
+
+---
+
+## 22. Fraud Detection Agent
+
+Detects suspicious claims.
+
+---
+
+## 23. Relevancy Score Generator
+
+Multi-LLM agreement scoring.
+
+---
+
+# Human-in-the-loop
+
+---
+
+## 24. Human Verification Agent
+
+Routes uncertain cases to doctors/admins.
+
+---
+
+# Output Agents
+
+---
+
+## 25. Summarization Agent
+
+Generates concise summaries.
+
+---
+
+## 26. Report Generation Agent
+
+Creates structured reports.
+
+---
+
+## 27. Workflow Logging Agent
+
+Tracks:
+
+* prompts
+* agents
+* latency
+* outputs
+* decisions
+
+---
+
+## 28. Trace & Status Agent
+
+NEW IMPORTANT AGENT.
+
+### Tracks
+
+* workflow execution status
+* current node
+* completed agents
+* pending approvals
+* confidence scores
+* routing history
+* timestamps
+
+### Used For
+
+* status dashboard
+* workflow replay
+* observability
+* debugging
+
+---
+
+# 11. DATABASE DESIGN
+
+# SQLite Tables
+
+---
+
+## patients
+
+```sql id="dyq4o2"
+patients(
+    patient_id,
+    name,
+    age,
+    gender,
+    blood_group
+)
+```
+
+---
+
+## chat_sessions
+
+```sql id="9ubvw7"
+chat_sessions(
+    session_id,
+    patient_id,
+    workflow_type,
+    current_status,
+    trace_id,
+    created_at
+)
+```
+
+---
+
+## messages
+
+```sql id="jlwmvi"
+messages(
+    message_id,
+    session_id,
+    sender,
+    message,
+    timestamp
+)
+```
+
+---
+
+## medical_history
+
+```sql id="jlwmw1"
+medical_history(
+    history_id,
+    patient_id,
+    disease,
+    normalized_disease,
+    diagnosis_date,
+    severity
+)
+```
+
+---
+
+## prescriptions
+
+```sql id="jlwmwr"
+prescriptions(
+    prescription_id,
+    patient_id,
+    medicine,
+    dosage,
+    frequency
+)
+```
+
+---
+
+## claims
+
+```sql id="jlwmx0"
+claims(
+    claim_id,
+    patient_id,
+    amount,
+    status,
+    confidence_score
+)
+```
+
+---
+
+## workflow_logs
+
+```sql id="jlwmx9"
+workflow_logs(
+    workflow_id,
+    trace_id,
+    agent_name,
+    input,
+    output,
+    status,
+    timestamp
+)
+```
+
+---
+
+## trace_status
+
+```sql id="jlwmxj"
+trace_status(
+    trace_id,
+    current_agent,
+    workflow_stage,
+    status,
+    updated_at
+)
+```
+
+---
+
+# 12. CHROMADB COLLECTIONS
+
+## insurance_policies
+
+Stores:
+
+* clauses
+* exclusions
+* reimbursement rules
+
+---
+
+## medical_knowledge
+
+Stores:
+
+* disease knowledge
+* treatment references
+
+---
+
+## semantic_memory
+
+Stores:
+
+* chat embeddings
+* recurring symptoms
+* historical context
+
+---
+
+# 13. PROJECT FOLDER STRUCTURE
+
+```text id="jlwmxt"
+medigraph-ai/
+
+│
+├── backend/
+│   ├── api/
+│   ├── agents/
+│   ├── workflows/
+│   ├── rag/
+│   ├── database/
+│   ├── memory/
+│   ├── tracing/
+│   ├── prompts/
+│   ├── utils/
+│   ├── logs/
+│   └── main.py
+│
+├── frontend/
+│   ├── app/
+│   ├── components/
+│   ├── chat/
+│   ├── claims/
+│   ├── dashboard/
+│   ├── tracing/
+│   └── upload/
+│
+├── chroma_db/
+├── sqlite_db/
+├── uploaded_docs/
+└── requirements.txt
+```
+
+---
+
+# 14. FILE STRUCTURE
+
+# AGENTS
+
+```text id="jlwmya"
+agents/
+
+router_agent.py
+conversation_memory_agent.py
+patient_history_agent.py
+
+document_parser_agent.py
+ocr_agent.py
+document_classifier_agent.py
+entity_extraction_agent.py
+metadata_agent.py
+validation_agent.py
+dynamic_router_agent.py
+
+symptom_analysis_agent.py
+diagnosis_support_agent.py
+medical_knowledge_agent.py
+prescription_agent.py
+drug_interaction_agent.py
+emergency_agent.py
+guardrails_agent.py
+confidence_score_agent.py
+
+claims_parser_agent.py
+insurance_retrieval_agent.py
+claims_validation_agent.py
+fraud_detection_agent.py
+relevancy_score_agent.py
+
+human_verification_agent.py
+
+summarization_agent.py
+report_generation_agent.py
+logging_agent.py
+trace_status_agent.py
+```
+
+---
+
+# WORKFLOWS
+
+```text id="jlwmyi"
+workflows/
+
+medical_workflow.py
+insurance_workflow.py
+shared_document_pipeline.py
+doctor_verification_workflow.py
+trace_workflow.py
+```
+
+---
+
+# TRACING
+
+```text id="jlwmyr"
+tracing/
+
+trace_manager.py
+workflow_tracker.py
+status_updater.py
+```
+
+---
+
+# RAG
+
+```text id="jmp6fq"
+rag/
+
+insurance_rag.py
+medical_rag.py
+hybrid_retriever.py
+embedding_generator.py
+reranker.py
+```
+
+---
+
+# MEMORY
+
+```text id="jlwmz2"
+memory/
+
+session_memory.py
+semantic_memory.py
+persistent_memory.py
+conversation_context.py
+```
+
+---
+
+# 15. LANGGRAPH USAGE
+
+| LangGraph Feature | Usage              |
+| ----------------- | ------------------ |
+| Router Nodes      | workflow selection |
+| Shared Subgraphs  | OCR pipeline       |
+| Parallel Nodes    | history + parser   |
+| Conditional Edges | confidence routing |
+| Stateful Graphs   | memory             |
+| Human Nodes       | doctor approval    |
+| State Tracking    | workflow traces    |
+| Checkpointing     | chat recovery      |
+
+---
+
+# 16. STATUS DASHBOARD FEATURES
+
+The frontend should show:
+
+---
+
+# Chat History Panel
+
+Shows:
+
+* all conversations
+* uploaded files
+* timestamps
+* AI responses
+
+---
+
+# Workflow Trace Window
+
+Shows:
+
+* executed agents
+* current workflow stage
+* pending approvals
+* confidence score
+* routing decisions
+
+---
+
+# Live Status Example
+
+```text id="jmp6he"
+[✔] Memory Retrieved
+[✔] Patient History Retrieved
+[✔] OCR Completed
+[✔] Diagnosis Generated
+[✔] Confidence Calculated
+[⏳] Waiting For Doctor Approval
+```
+
+---
+
+# 17. SYLLABUS TOPICS COVERED
+
+| Topic               | Covered |
+| ------------------- | ------- |
+| Prompt Engineering  | YES     |
+| Few-shot Prompting  | YES     |
+| CoT                 | YES     |
+| Streaming           | YES     |
+| Output Formatting   | YES     |
+| Prompt Chaining     | YES     |
+| LangChain Agents    | YES     |
+| LangGraph           | YES     |
+| Tool Calling        | YES     |
+| Parallel Tool Calls | YES     |
+| RAG                 | YES     |
+| ChromaDB            | YES     |
+| OCR                 | YES     |
+| Embeddings          | YES     |
+| Metadata Enrichment | YES     |
+| Hybrid Search       | YES     |
+| Multi-Document RAG  | YES     |
+| Conversational RAG  | YES     |
+| Workflow Patterns   | YES     |
+| Human-in-the-loop   | YES     |
+| Memory Systems      | YES     |
+| Session Management  | YES     |
+| Context Control     | YES     |
+| Explainable AI      | YES     |
+| Guardrails          | YES     |
+| Stress Testing      | YES     |
+| State Tracking      | YES     |
+| Workflow Tracing    | YES     |
+| Observability       | YES     |
+
+---
+
+# 18. FINAL PROJECT SUMMARY
+
+MediGraph AI is a fully agentic healthcare and insurance intelligence platform that combines conversational AI, OCR-powered document intelligence, diagnosis support, insurance RAG validation, workflow tracing, conversational memory, multi-LLM confidence scoring, and human verification workflows into a scalable enterprise-grade AI operating system.
+
+The platform demonstrates advanced AI engineering concepts including multi-agent orchestration, LangGraph stateful workflows, shared reusable processing pipelines, hybrid retrieval, metadata enrichment, explainable AI, dynamic routing, observability, session management, message-to-message context tracking, and workflow tracing while covering nearly the entire advanced GenAI engineering workflow stack.

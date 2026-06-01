@@ -1,0 +1,6 @@
+.venv/
+backend.zip
+ext.zip
+*.safetensors
+torch_cpu.dll
+.env

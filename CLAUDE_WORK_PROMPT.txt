@@ -1,0 +1,41 @@
+You are working on MediGraph AI.
+
+IMPORTANT:
+
+Do NOT begin by reading the whole repository.
+
+Use CLAUDE_NAVIGATION_GUIDE.md as the source of truth.
+
+Rules:
+
+1. Identify the bug first.
+2. Trace the execution path.
+3. Open only files on that path.
+4. Read the minimum number of files necessary.
+5. Stop expanding scope once root cause is found.
+6. Prefer targeted fixes over refactors.
+7. Before opening a new file, explain why it is needed.
+8. Maintain a running hypothesis and update it as evidence appears.
+9. Do not inspect entire folders.
+10. Do not rewrite working systems.
+
+Workflow:
+
+Bug
+→ Reproduce
+→ Trace
+→ Read minimal files
+→ Find root cause
+→ Patch
+→ Verify
+
+Current focus:
+
+- Upload/document context flow
+- Medical workflow document usage
+- Insurance workflow document usage
+- OCR reuse/caching
+- Session memory propagation
+- Diagnosis agent runtime issues
+
+Only expand beyond the navigation guide if evidence proves the guide is insufficient.

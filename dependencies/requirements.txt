@@ -1,0 +1,70 @@
+# ============================================================
+#  MediGraph AI — Requirements
+#  Pin versions for reproducibility
+# ============================================================
+
+# ── FastAPI & Server ─────────────────────────────────────────
+fastapi==0.115.0
+uvicorn[standard]==0.30.0
+python-multipart==0.0.9          # file upload support
+python-jose[cryptography]==3.3.0  # JWT
+passlib[bcrypt]==1.7.4            # password hashing
+httpx==0.27.0                     # async HTTP client
+
+# ── Frontend ──────────────────────────────────────────────────
+streamlit==1.40.0                 # compatible with starlette 1.0
+
+# ── LangChain & LangGraph ────────────────────────────────────
+langchain
+langchain-core
+langchain-community
+langgraph
+langchain-groq
+langchain-cohere
+
+# ── LLM Providers ────────────────────────────────────────────
+groq
+cohere
+
+numpy
+# ── Vector Database ──────────────────────────────────────────
+chromadb
+
+# ── Embeddings ───────────────────────────────────────────────
+sentence-transformers     # BAAI/bge-small-en-v1.5
+torch                    # backend for sentence-transformers
+transformers
+
+# ── Database ─────────────────────────────────────────────────
+sqlalchemy
+aiosqlite               # async SQLite driver
+
+# ── OCR & Document Parsing ───────────────────────────────────
+pytesseract              # Tesseract OCR wrapper
+pymupdf                 # fitz — PDF parsing
+Pillow                  # image processing for OCR
+opencv-python-headless # image preprocessing
+
+# ── Observability / Tracing ──────────────────────────────────
+langsmith              # LangSmith tracing
+opentelemetry-api
+opentelemetry-sdk
+
+# ── Streaming ────────────────────────────────────────────────
+sse-starlette             # Server-Sent Events
+websockets
+
+# ── Data Validation ──────────────────────────────────────────
+pydantic
+pydantic-settings
+# ── Async / Utilities ────────────────────────────────────────
+python-dotenv
+tenacity               # retry logic for LLM calls
+structlog               # structured logging
+rich                    # pretty console output
+ujson                   # fast JSON serialisation
+
+# ── Testing ──────────────────────────────────────────────────
+pytest
+pytest-asyncio
+httpx                   # also used for test client
